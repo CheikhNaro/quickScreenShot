@@ -10,6 +10,8 @@ animations and intelligent window snapping, and works with **Hyprland**,
 ![Quickshell](https://img.shields.io/badge/Built%20With-Quickshell-cba6f7.svg)
 ![Compositors](https://img.shields.io/badge/Compositors-Hyprland%20%7C%20MangoWM%20%7C%20Umbriel-blue.svg)
 
+https://github.com/user-attachments/assets/98299df7-89d1-4544-af07-ba5657d873ee
+
 ## ✨ Features
 
 * **Capture modes:** region (drag to select), window (hover to select), screen
