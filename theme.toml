@@ -1,7 +1,7 @@
 # Main highlight color on the active tab
-accent = "#cba6f7"
+accent = "#80d5d3"
 # Text color on the active tab (should contrast with accent)
-accentText = "#11111b"
+accentText = "#003737"
 # Dim overlay opacity when selecting (0.0 - 1.0)
 dimOpacity = 0.6
 # Corner radius on selection outline (0 = square corners)
@@ -27,11 +27,11 @@ notifications = "auto"
 
 [bar]
 # Segmented control background
-background = "rgba(38, 38, 38, 0.4)"
+background = "rgba(14, 21, 20, 0.4)"
 # Segmented control border
-border = "rgba(255, 255, 255, 0.15)"
+border = "#889392"
 # Inactive tab text color
-text = "#AAFFFFFF"
+text = "#bec9c8"
 # Drop shadow under the bar
 shadow = "#80000000"
 
@@ -39,19 +39,19 @@ shadow = "#80000000"
 # Drop shadow under toggle pills
 shadow = "#80000000"
 # Edit toggle icon color
-edit = "#1ABC9C"
+edit = "#b0cccb"
 # Temp toggle icon color
-temp = "#2C66D8"
+temp = "#b2c8e8"
 
 [share]
 # Icon color when device is reachable
-connected = "#3498DB"
+connected = "#80d5d3"
 # Icon color while checking connectivity
-pending = "#95A5A6"
+pending = "#889392"
 # Icon color on connection failure
-errorIcon = "white"
+errorIcon = "#690005"
 # Background color on connection failure
-errorBackground = "#E74C3C"
+errorBackground = "#ffb4ab"
 
 [hooks]
 # Command to run after a screenshot is saved (leave empty to disable)

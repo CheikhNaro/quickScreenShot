@@ -44,9 +44,8 @@ Scope {
     property bool capturing: false
     property bool overlaysVisible: true
 
-    property string configHome: Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")
-    property string stateFile: configHome + "/quickScreenShot/edit_state"
-    property string altStateFile: configHome + "/quickshell/quickScreenShot/edit_state"
+    property string shellDirPath: Quickshell.shellDir.toString().replace(/^file:\/\//, "")
+    property string stateFile: shellDirPath + "/edit_state"
 
     function setEditActive(active) {
         if (root.editActive === active)
@@ -60,8 +59,7 @@ Scope {
 
     function persistEditState(active) {
         const val = active ? "true" : "false";
-        const cmd = `mkdir -p ${shellEscape(root.configHome + "/quickScreenShot")} && printf "%s" "${val}" > ${shellEscape(root.stateFile)}; `
-            + `if [ -f ${shellEscape(root.altStateFile)} ]; then printf "%s" "${val}" > ${shellEscape(root.altStateFile)}; fi`;
+        const cmd = `printf "%s" "${val}" > ${shellEscape(root.stateFile)}`;
         Quickshell.execDetached(["sh", "-c", cmd]);
     }
 
@@ -323,18 +321,9 @@ Scope {
     FileView {
         id: themeFile
 
-        property string configHome: Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")
-        property string userPath1: configHome + "/quickScreenShot/theme.toml"
-        property string userPath2: configHome + "/quickshell/quickScreenShot/theme.toml"
-        property string defaultPath: Quickshell.shellDir.toString().replace(/^file:\/\//, "") + "/theme.toml"
+        property string defaultPath: root.shellDirPath + "/theme.toml"
 
         path: defaultPath
-        Component.onCompleted: {
-            themePathCheck.command = ["sh", "-c", `if [ -f "${userPath1}" ]; then echo "${userPath1}";
-                 elif [ -f "${userPath2}" ]; then echo "${userPath2}";
-                 else echo "${defaultPath}"; fi`];
-            themePathCheck.running = true;
-        }
         onTextChanged: {
             try {
                 let rawText = (typeof text === 'function') ? text() : text;
@@ -352,7 +341,7 @@ Scope {
         id: editStateLoader
 
         running: true
-        command: ["sh", "-c", `if [ -f "${root.stateFile}" ]; then cat "${root.stateFile}"; elif [ -f "${root.altStateFile}" ]; then cat "${root.altStateFile}"; fi`]
+        command: ["sh", "-c", `if [ -f "${root.stateFile}" ]; then cat "${root.stateFile}"; fi`]
 
         stdout: StdioCollector {
             onStreamFinished: {
@@ -368,20 +357,6 @@ Scope {
                 }
             }
         }
-    }
-
-    Process {
-        id: themePathCheck
-
-        running: false
-
-        stdout: StdioCollector {
-            onStreamFinished: {
-                themeFile.path = this.text.trim();
-                console.log("Theme loaded from:", themeFile.path);
-            }
-        }
-
     }
 
     Process {

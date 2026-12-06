@@ -15,7 +15,7 @@ COLOR_CANDIDATES = [
 BUNDLED_THEME = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "theme.toml"
 )
-USER_THEME = os.path.expanduser("~/.config/quickScreenShot/theme.toml")
+USER_THEME = BUNDLED_THEME
 
 NOCTALIA_COLORS = next((p for p in COLOR_CANDIDATES if os.path.isfile(p)), COLOR_CANDIDATES[0])
 
