@@ -1,7 +1,7 @@
 # Main highlight color on the active tab
-accent = "#80d5d3"
+accent = "#adc7ff"
 # Text color on the active tab (should contrast with accent)
-accentText = "#003737"
+accentText = "#0f2f60"
 # Dim overlay opacity when selecting (0.0 - 1.0)
 dimOpacity = 0.6
 # Corner radius on selection outline (0 = square corners)
@@ -27,11 +27,11 @@ notifications = "auto"
 
 [bar]
 # Segmented control background
-background = "rgba(14, 21, 20, 0.4)"
+background = "rgba(17, 19, 24, 0.4)"
 # Segmented control border
-border = "#889392"
+border = "#8e9099"
 # Inactive tab text color
-text = "#bec9c8"
+text = "#c4c6d0"
 # Drop shadow under the bar
 shadow = "#80000000"
 
@@ -39,15 +39,15 @@ shadow = "#80000000"
 # Drop shadow under toggle pills
 shadow = "#80000000"
 # Edit toggle icon color
-edit = "#b0cccb"
+edit = "#bfc6dc"
 # Temp toggle icon color
-temp = "#b2c8e8"
+temp = "#debcdf"
 
 [share]
 # Icon color when device is reachable
-connected = "#80d5d3"
+connected = "#adc7ff"
 # Icon color while checking connectivity
-pending = "#889392"
+pending = "#8e9099"
 # Icon color on connection failure
 errorIcon = "#690005"
 # Background color on connection failure

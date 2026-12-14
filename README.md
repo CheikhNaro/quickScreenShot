@@ -155,6 +155,25 @@ The bar exposes these modes:
 
 ## 🎨 Configuration
 
+### `config.json`
+
+A small `config.json` file next to `shell.qml` sets the directory where
+screenshots are saved. It takes priority over `saveDirectory` in `theme.toml`
+and is hot-reloaded:
+
+```json
+{
+    "save_directory": "$HOME/Images/Screenshots"
+}
+```
+
+`$HOME` and a leading `~` are expanded. If `config.json` is missing or
+`save_directory` is empty, quickScreenShot falls back to `saveDirectory` in
+`theme.toml`, then `$XDG_PICTURES_DIR/Screenshots`, then
+`~/Pictures/Screenshots`.
+
+### `theme.toml`
+
 Copy `theme.toml` to one of these locations (first match wins):
 
 1. `~/.config/quickScreenShot/theme.toml`

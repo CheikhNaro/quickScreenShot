@@ -46,6 +46,28 @@ Scope {
 
     property string shellDirPath: Quickshell.shellDir.toString().replace(/^file:\/\//, "")
     property string stateFile: shellDirPath + "/edit_state"
+    // Dossier de sauvegarde forcé par config.json (prioritaire sur theme.toml).
+    property string configSaveDirectory: ""
+
+    FileView {
+        id: configFile
+        path: root.shellDirPath + "/config.json"
+        printErrors: false
+        watchChanges: true
+        onTextChanged: {
+            const raw = (typeof text === "function") ? text() : text;
+            try {
+                const cfg = JSON.parse(raw);
+                if (typeof cfg.save_directory === "string") {
+                    const home = Quickshell.env("HOME") || "";
+                    root.configSaveDirectory = cfg.save_directory
+                        .replace(/^\$HOME/, home)
+                        .replace(/^~/, home);
+                }
+            } catch (e) {
+            }
+        }
+    }
 
     function setEditActive(active) {
         if (root.editActive === active)
@@ -219,7 +241,7 @@ Scope {
     function saveScreenshot(x, y, width, height, screenName) {
         const geom = grimGeometry(x, y, width, height, screenName);
         const picturesBase = Quickshell.env("XDG_PICTURES_DIR") || (Quickshell.env("HOME") + "/Pictures");
-        const picturesDir = theme.saveDirectory || (picturesBase + "/Screenshots");
+        const picturesDir = root.configSaveDirectory || theme.saveDirectory || (picturesBase + "/Screenshots");
         const timestamp = Qt.formatDateTime(new Date(), "yyyy-MM-dd_hh-mm-ss");
         const outputPath = `${picturesDir}/screenshot-${timestamp}.png`;
         root.lastTimestamp = timestamp;
