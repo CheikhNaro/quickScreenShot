@@ -287,3 +287,9 @@ quickScreenShot began as a fork of
 [HyprQuickshot](https://github.com/JamDon2/HyprQuickshot) by JamDon2 and was
 extended with a custom Quickshell UI, compositor abstraction and integration
 options. The original MIT license and copyright notices are preserved.
+
+## 📄 License
+
+Released under the [MIT License](LICENSE). Original copyright notices from
+HyprQuickshot (JamDon2) and Chandra Kant are kept.
+
